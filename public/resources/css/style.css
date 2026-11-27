@@ -1,0 +1,111 @@
+:root {
+    --rc-primary: #b84a27;
+    --rc-primary-dark: #8f3519;
+    --rc-olive: #3b6246;
+    --rc-olive-dark: #2a4833;
+    --rc-accent: #f0ad4e;
+    --rc-light: #f8f9fa;
+    --rc-dark: #212529;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #333333;
+    background-color: #ffffff;
+    line-height: 1.6;
+}
+
+.bg-terracotta,
+.bg-primary {
+    background-color: var(--rc-primary) !important;
+}
+
+.text-terracotta,
+.text-primary {
+    color: var(--rc-primary) !important;
+}
+
+.border-terracotta {
+    border-color: var(--rc-primary) !important;
+}
+
+.bg-olive {
+    background-color: var(--rc-olive) !important;
+}
+
+.text-olive {
+    color: var(--rc-olive) !important;
+}
+
+.bg-cream {
+    background-color: var(--rc-light) !important;
+}
+
+.text-accent {
+    color: var(--rc-accent) !important;
+}
+
+.btn-terracotta {
+    background-color: var(--rc-primary);
+    border-color: var(--rc-primary);
+    color: #ffffff;
+}
+
+.btn-terracotta:hover,
+.btn-terracotta:focus {
+    background-color: var(--rc-primary-dark);
+    border-color: var(--rc-primary-dark);
+    color: #ffffff;
+}
+
+.btn-outline-terracotta {
+    color: var(--rc-primary);
+    border-color: var(--rc-primary);
+}
+
+.btn-outline-terracotta:hover {
+    background-color: var(--rc-primary);
+    border-color: var(--rc-primary);
+    color: #ffffff;
+}
+
+.btn-olive {
+    background-color: var(--rc-olive);
+    border-color: var(--rc-olive);
+    color: #ffffff;
+}
+
+.btn-olive:hover,
+.btn-olive:focus {
+    background-color: var(--rc-olive-dark);
+    border-color: var(--rc-olive-dark);
+    color: #ffffff;
+}
+
+.hero-section {
+    background-color: var(--rc-primary-dark);
+}
+
+.hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1) !important;
+}
+
+.ingredient-check:checked + label {
+    text-decoration: line-through;
+    color: #6c757d;
+}
+
+.footer-link {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+}
+
+.footer-link:hover {
+    color: var(--rc-accent);
+    text-decoration: underline;
+}

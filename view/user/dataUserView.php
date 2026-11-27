@@ -1,0 +1,58 @@
+<section class="py-5 bg-cream">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card border-0 shadow rounded-4 overflow-hidden">
+                    <div class="card-header bg-terracotta text-white py-3 px-4">
+                        <h2 class="h4 fw-bold mb-0">
+                            <i class="fa-solid fa-user-pen me-2 text-accent"></i><?= e($titleDlg) ?>
+                        </h2>
+                    </div>
+
+                    <div class="card-body p-4">
+                        <?php if (!empty($errors)): ?>
+                            <div class="alert alert-danger" role="alert">
+                                <?php foreach ($errors as $error): ?>
+                                    <div><i class="fa-solid fa-triangle-exclamation me-2"></i><?= e($error) ?></div>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
+
+                        <form method="post" action="<?= e($base) ?>/user/new">
+                            <input type="hidden" name="id" value="<?= $objUser->getId() ?>">
+
+                            <div class="mb-3">
+                                <label for="name" class="form-label fw-semibold">Nombre completo</label>
+                                <input type="text" id="name" name="name" class="form-control" placeholder="Nombre del usuario" value="<?= e($objUser->getName()) ?>" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="phone" class="form-label fw-semibold">Teléfono</label>
+                                <input type="tel" id="phone" name="phone" class="form-control" placeholder="Teléfono de contacto" value="<?= e($objUser->getPhone()) ?>" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label fw-semibold">Correo electrónico</label>
+                                <input type="email" id="email" name="email" class="form-control" placeholder="correo@ejemplo.com" value="<?= e($objUser->getEmail()) ?>" required>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="password" class="form-label fw-semibold">
+                                    <?= $isEdit ? 'Nueva contraseña (opcional)' : 'Contraseña' ?>
+                                </label>
+                                <input type="password" id="password" name="password" class="form-control" placeholder="<?= $isEdit ? 'Déjalo vacío para conservar la actual' : 'Mínimo 6 caracteres' ?>" <?= $isEdit ? '' : 'required minlength="6"' ?>>
+                            </div>
+
+                            <div class="d-flex gap-2 justify-content-end">
+                                <a href="<?= e($base) ?>/user/main" class="btn btn-outline-secondary">Cancelar</a>
+                                <button type="submit" class="btn btn-terracotta fw-semibold px-4">
+                                    <i class="fa-solid fa-floppy-disk me-1"></i> Guardar Usuario
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
