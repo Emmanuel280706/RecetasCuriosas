@@ -1,0 +1,14 @@
+# Logs generados en ejecución
+logs/*.log
+
+# Archivos de sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Archivos de entorno local
+.env
