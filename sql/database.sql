@@ -5,6 +5,9 @@ CREATE DATABASE IF NOT EXISTS recetas_curiosas
 USE recetas_curiosas;
 
 SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS culinary_tip;
+DROP TABLE IF EXISTS utensil;
+DROP TABLE IF EXISTS ingredient;
 DROP TABLE IF EXISTS recipe;
 DROP TABLE IF EXISTS category;
 DROP TABLE IF EXISTS user;
@@ -45,6 +48,38 @@ CREATE TABLE recipe (
         ON DELETE RESTRICT
         ON UPDATE CASCADE,
     CONSTRAINT fk_recipe_user
+        FOREIGN KEY (user_id) REFERENCES user(id)
+        ON DELETE SET NULL
+        ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE ingredient (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(120) NOT NULL UNIQUE,
+    unit VARCHAR(40) NOT NULL,
+    food_group VARCHAR(60) NOT NULL,
+    description TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE utensil (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(120) NOT NULL UNIQUE,
+    material VARCHAR(80) NOT NULL,
+    usage_area VARCHAR(80) NOT NULL,
+    description TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE culinary_tip (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(150) NOT NULL,
+    area VARCHAR(80) NOT NULL,
+    level ENUM('Básico', 'Intermedio', 'Avanzado') NOT NULL DEFAULT 'Básico',
+    content TEXT NOT NULL,
+    user_id INT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_tip_user
         FOREIGN KEY (user_id) REFERENCES user(id)
         ON DELETE SET NULL
         ON UPDATE CASCADE
@@ -163,3 +198,25 @@ INSERT INTO recipe (title, description, ingredients, instructions, prep_time, se
     1,
     2
 );
+
+INSERT INTO ingredient (name, unit, food_group, description) VALUES
+('Flor de Jamaica', 'tazas', 'Flores y Hierbas', 'Cáliz seco de sabor ácido y afrutado, ideal tanto en bebidas como en guisos glaseados.'),
+('Aguacate Hass', 'piezas', 'Frutas y Verduras', 'Fruto cremoso rico en grasas saludables que puede sustituir mantequilla en repostería.'),
+('Huitlacoche', 'gramos', 'Hongos y Vegetales', 'Hongo comestible del maíz de sabor terroso y umami, apreciado en la alta cocina mexicana.'),
+('Cardamomo Verde', 'vainas', 'Especias y Hierbas', 'Especia aromática con notas cítricas y mentoladas ideal para infusiones y postres.'),
+('Cacao Amargo 70%', 'gramos', 'Repostería y Semillas', 'Cacao puro sin azúcar que aporta profundidad tanto en postres como en salsas saladas.'),
+('Jengibre Fresco', 'gramos', 'Raíces y Especias', 'Rizoma aromático y ligeramente picante que realza cremas, tés y salteados.');
+
+INSERT INTO utensil (name, material, usage_area, description) VALUES
+('Molcajete Tradicional', 'Piedra volcánica', 'Molienda', 'Mortero prehispánico ideal para martajar salsas, especias y chiles liberando aceites esenciales.'),
+('Sartén de Hierro Fundido', 'Hierro fundido', 'Cocción', 'Retiene y distribuye el calor de manera uniforme; perfecto para sellar carnes y hornear.'),
+('Batidor Globo', 'Acero inoxidable', 'Repostería', 'Incorpora aire en mezclas, salsas y masas ligeras evitando grumos.'),
+('Cuchillo de Chef 8"', 'Acero alto carbono', 'Corte', 'Herramienta principal para picar, filetear y trocear verduras y proteínas con precisión.'),
+('Termómetro Digital de Cocina', 'Acero y polímero', 'Control Térmico', 'Permite medir la temperatura interna exacta en carnes, chocolates y caramelos.');
+
+INSERT INTO culinary_tip (title, area, level, content, user_id) VALUES
+('Suavizar la acidez de la flor de jamaica', 'Técnicas de Cocción', 'Básico', 'Hierve la flor de jamaica 10 minutos, cuela el agua concentrada para bebida y enjuaga brevemente la flor antes de guisarla; así mantiene su textura firme sin resultar demasiado ácida.', 1),
+('Usar aguacate en lugar de mantequilla', 'Repostería', 'Básico', 'Procesa el aguacate hasta obtener un puré completamente liso sin grumos antes de integrarlo con chocolate fundido; aporta humedad extra y reduce grasas saturadas.', 1),
+('Mantener caliente el caldo para risotto', 'Técnicas de Cocción', 'Intermedio', 'Nunca agregues caldo frío al arroz arborio, ya que corta la cocción e impide que el almidón se libere de forma cremosa. Mantenlo a fuego mínimo en una olla paralela.', 2),
+('Sellar proteínas sin que pierdan jugos', 'Sazonado y Cocción', 'Intermedio', 'Seca bien la superficie del pollo o carne con papel absorbente y espera a que el sartén esté bien caliente antes de colocar la pieza; voltea solo cuando se despegue sola.', 2),
+('Infusionar especias enteras en bebidas', 'Bebidas Artesanales', 'Avanzado', 'Machaca ligeramente las vainas de cardamomo o pimienta gorda y déjalas reposar 10 minutos en agua a 90 °C en lugar de hervirlas, evitando notas amargas.', 1);

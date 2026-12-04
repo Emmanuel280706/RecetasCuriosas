@@ -21,8 +21,8 @@ class MyConnection
     private function __construct()
     {
         $this->host = getenv('DB_HOST') ?: '127.0.0.1';
-        $this->user = getenv('DB_USER') ?: 'root';
-        $this->password = getenv('DB_PASS') !== false ? (string)getenv('DB_PASS') : '';
+        $this->user = getenv('DB_USER') ?: 'superUsuario';
+        $this->password = getenv('DB_PASS') !== false ? (string)getenv('DB_PASS') : '1234567890';
         $this->database = getenv('DB_NAME') ?: 'recetas_curiosas';
         $this->port = (int)(getenv('DB_PORT') ?: 3306);
     }
@@ -35,24 +35,37 @@ class MyConnection
                 'database' => $this->database
             ]);
 
-            $dsn = "mysql:host={$this->host};port={$this->port};dbname={$this->database};charset=utf8mb4";
-
-            try {
-                $this->pdo = new PDO($dsn, $this->user, $this->password, [
-                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                    PDO::ATTR_EMULATE_PREPARES => false,
-                ]);
-                SimpleLogger::getInstance()->info('Conexión a base de datos establecida con éxito', [
-                    'clase' => static::class
-                ]);
-            } catch (PDOException $ex) {
-                SimpleLogger::getInstance()->error('Error al conectar con la base de datos MariaDB', [
-                    'error' => $ex->getMessage(),
-                    'clase' => static::class
-                ]);
-                throw new Exception('No se pudo conectar a la base de datos "recetas_curiosas". Verifica que MariaDB esté activo y que hayas ejecutado sql/database.sql en DBeaver.');
+            $hostsToTry = [$this->host];
+            if ($this->host === '127.0.0.1') {
+                $hostsToTry[] = 'localhost';
+            } elseif ($this->host === 'localhost') {
+                $hostsToTry[] = '127.0.0.1';
             }
+
+            $lastException = null;
+            foreach ($hostsToTry as $hostAttempt) {
+                $dsn = "mysql:host={$hostAttempt};port={$this->port};dbname={$this->database};charset=utf8mb4";
+                try {
+                    $this->pdo = new PDO($dsn, $this->user, $this->password, [
+                        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                        PDO::ATTR_EMULATE_PREPARES => false,
+                    ]);
+                    SimpleLogger::getInstance()->info('Conexión a base de datos establecida con éxito', [
+                        'clase' => static::class,
+                        'host' => $hostAttempt
+                    ]);
+                    return $this->pdo;
+                } catch (PDOException $ex) {
+                    $lastException = $ex;
+                }
+            }
+
+            SimpleLogger::getInstance()->error('Error al conectar con la base de datos MariaDB', [
+                'error' => $lastException ? $lastException->getMessage() : 'Error desconocido',
+                'clase' => static::class
+            ]);
+            throw new Exception('No se pudo conectar a la base de datos "recetas_curiosas": ' . ($lastException ? $lastException->getMessage() : 'Error desconocido'));
         }
         return $this->pdo;
     }
