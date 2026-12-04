@@ -34,7 +34,6 @@ class FrontController
         SimpleLogger::getInstance()->info('Ruta procesada por FrontController', ['route' => $route, 'method' => $_SERVER['REQUEST_METHOD'] ?? 'GET']);
 
         switch ($route) {
-
             case '/':
             case '/inicio':
             case '/portada':
@@ -70,6 +69,48 @@ class FrontController
                 break;
             case '/category/delete':
                 ControllerCategory::getInstance()->delete();
+                break;
+
+            case '/ingredientes':
+            case '/ingredient/main':
+                ControllerIngredient::getInstance()->main();
+                break;
+            case '/ingredient/new':
+                ControllerIngredient::getInstance()->new();
+                break;
+            case '/ingredient/edit':
+                ControllerIngredient::getInstance()->edit();
+                break;
+            case '/ingredient/delete':
+                ControllerIngredient::getInstance()->delete();
+                break;
+
+            case '/utensilios':
+            case '/utensil/main':
+                ControllerUtensil::getInstance()->main();
+                break;
+            case '/utensil/new':
+                ControllerUtensil::getInstance()->new();
+                break;
+            case '/utensil/edit':
+                ControllerUtensil::getInstance()->edit();
+                break;
+            case '/utensil/delete':
+                ControllerUtensil::getInstance()->delete();
+                break;
+
+            case '/tips':
+            case '/tip/main':
+                ControllerTip::getInstance()->main();
+                break;
+            case '/tip/new':
+                ControllerTip::getInstance()->new();
+                break;
+            case '/tip/edit':
+                ControllerTip::getInstance()->edit();
+                break;
+            case '/tip/delete':
+                ControllerTip::getInstance()->delete();
                 break;
 
             case '/usuarios':
