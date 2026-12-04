@@ -12,7 +12,7 @@
                         <i class="fa-brands fa-github me-1"></i> Repositorio en GitHub
                     </a>
                 </p>
-                <p class="text-white-50 small mb-0">&copy; 2026 Aplicaciones Web &mdash; Unidad 3: Desarrollo del Back-end.</p>
+                <p class="text-white-50 small mb-0">&copy; 2026 Aplicaciones Web &mdash; Unidad 4: Publicaciones de Aplicaciones Web.</p>
             </div>
         </div>
     </div>
